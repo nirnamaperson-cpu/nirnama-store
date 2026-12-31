@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin — NIRNAMA STORE</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="/">NIRNAMA STORE<small>Dashboard admin</small></a>
+    <button class="btn ghost" id="logout" hidden>Keluar</button>
+  </div></header>
+  <main class="wrap">
+    <p class="msg" id="status" role="status"></p>
+
+    <form class="panel narrow" id="login" hidden>
+      <h2>Login pemilik</h2>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Masuk</button>
+    </form>
+
+    <div id="dashboard" hidden>
+      <form class="panel" id="product">
+        <h2 id="product-title">Tambah produk</h2>
+        <input type="hidden" name="id">
+        <input type="hidden" name="image_url">
+        <label>Nama produk<input name="name" required maxlength="200"></label>
+        <label>Kategori<select name="category_id"></select></label>
+        <label>Harga (Rp)<input name="price" type="number" min="0" step="1" required></label>
+        <label>Stok<input name="stock" type="number" min="0" step="1" value="0" required></label>
+        <label>Deskripsi<textarea name="description" rows="5" maxlength="5000"></textarea></label>
+        <label>URL produk di Toco<input name="toco_url" type="url" placeholder="https://…"></label>
+        <label>Foto (JPG, PNG, WebP, maks. 3 MB)<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="row"><img id="preview" class="photo" style="max-width:200px" alt="Pratinjau foto" hidden>
+          <button type="button" class="btn ghost" id="remove-photo" hidden>Hapus foto</button></div>
+        <label class="check"><input name="published" type="checkbox">Publikasikan</label>
+        <div class="row"><button class="btn">Simpan</button><button type="button" class="btn ghost" id="cancel">Kosongkan</button></div>
+      </form>
+
+      <section class="panel"><h2>Daftar produk</h2><div id="product-list"></div></section>
+
+      <section class="panel">
+        <h2>Kategori</h2>
+        <form class="row" id="category">
+          <input name="name" placeholder="Nama kategori baru" required maxlength="80" style="max-width:320px">
+          <button class="btn">Tambah</button>
+        </form>
+        <div id="category-list"></div>
+      </section>
+
+      <form class="panel" id="settings">
+        <h2>Informasi toko</h2>
+        <label>Nama toko<input name="store_name" required maxlength="80"></label>
+        <label>Tagline<input name="tagline" maxlength="150"></label>
+        <label>Deskripsi toko<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+        <label>Pengumuman<input name="announcement" maxlength="250"></label>
+        <label>Nomor WhatsApp (08… atau 62…)<input name="whatsapp_number" inputmode="tel"></label>
+        <label>Pesan WhatsApp otomatis — {produk} dan {harga} akan diganti<textarea name="whatsapp_message" rows="3" required maxlength="500"></textarea></label>
+        <label>Tautan Facebook Marketplace<input name="facebook_url" type="url" placeholder="https://…"></label>
+        <label>Alamat<input name="address" maxlength="300"></label>
+        <label>Jam buka<input name="opening_hours" maxlength="150"></label>
+        <label>Email toko<input name="email" type="email" maxlength="150"></label>
+        <button class="btn">Simpan pengaturan</button>
+      </form>
+
+      <form class="panel narrow" id="password">
+        <h2>Ganti password</h2>
+        <label>Password saat ini<input name="current" type="password" autocomplete="current-password" required></label>
+        <label>Password baru (min. 12 karakter)<input name="new" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button class="btn">Ganti</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
