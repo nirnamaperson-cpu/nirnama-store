@@ -58,6 +58,11 @@ Catatan paket gratis: layanan Render tidur setelah tidak ada pengunjung
 (kunjungan pertama lambat), dan proyek Supabase gratis dapat dijeda bila lama
 tidak aktif.
 
+## Alternatif: hosting container (`Dockerfile`)
+
+Untuk hosting berbasis Docker (misalnya Back4app Containers), pilih branch ini,
+port `8080`, health check `/healthz`, dan isi environment variables di atas.
+
 ## Keamanan
 
 - Password di-hash Argon2id; token sesi acak, hanya hash-nya yang disimpan.

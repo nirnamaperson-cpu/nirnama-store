@@ -25,3 +25,4 @@ jobs:
       - run: scripts/e2e.sh
         env:
           DATABASE_URL: postgres://postgres:ci-only@localhost:5432/postgres
+      - run: docker build -t nirnama-store .
