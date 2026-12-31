@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIRNAMA STORE</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="notice" hidden></div>
+  <header><div class="wrap"><a class="brand" href="/">NIRNAMA STORE</a><nav class="row" id="links"></nav></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="hero-title">Computer Parts &amp; Electronics</h1>
+      <p id="hero-text"></p>
+    </section>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Cari produk…" aria-label="Cari produk" maxlength="100">
+      <select id="category" aria-label="Kategori"><option value="">Semua kategori</option></select>
+    </div>
+    <p class="msg" id="status" role="status">Memuat katalog… (server gratis bisa perlu sekitar 1 menit untuk bangun)</p>
+    <div class="grid" id="products"></div>
+    <button class="btn ghost" id="more" hidden>Muat lebih banyak</button>
+  </main>
+  <footer><div class="wrap"></div></footer>
+  <script type="module" src="/catalog.js"></script>
+</body>
+</html>
